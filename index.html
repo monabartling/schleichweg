@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schleichweg-Check Oldenburg</title>
+  <meta name="description" content="Wie viel Verkehr gehört in Oldenburgs Wohnstraßen, und wo lockt eine Abkürzung? Karte für die ganze Stadt, Filter testen, eigene Beobachtungen teilen.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script type="module" crossorigin src="./assets/index-D-zMhgkc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DVowJzhI.css">
+</head>
+<body>
+  <header class="kopf">
+    <a class="logo" href="./" aria-label="Schleichweg-Check Oldenburg, Startseite"><span>Schleichweg</span></a>
+    <div class="kopf-text">Check für Oldenburgs<br>Wohnstraßen</div>
+    <nav class="kopf-nav" aria-label="Hauptnavigation">
+      <button type="button" class="nav-btn" data-modus="karte">Karte</button>
+      <button type="button" class="nav-btn" data-modus="methode">Methode</button>
+    </nav>
+    <div class="kopf-rechts">Mona Bartling 2026</div>
+  </header>
+
+  <main class="seite-main">
+    <div class="reihe">
+      <section class="spalte-links" aria-label="Karte">
+        <div class="titelzeile">
+          <h1 id="titel">Oldenburg</h1>
+          <span class="titel-unter" id="titel-unter"></span>
+          <div class="suche">
+            <input type="search" id="suche" placeholder="Straße suchen" aria-label="Straße suchen" autocomplete="off">
+            <div class="treffer" id="treffer" hidden></div>
+          </div>
+          <button type="button" class="hilfe-knopf" id="tour-start" aria-label="Kurze Einführung starten" title="Kurze Einführung">?</button>
+        </div>
+        <div class="bearbeiten-hinweis" id="ezg-hinweis" hidden></div>
+        <div class="buehne">
+          <div class="panel" id="panel"></div>
+          <div class="karte-spalte">
+            <div class="karte-rahmen">
+              <div id="karte-map" class="karte-map" role="region" aria-label="Karte von Oldenburg"></div>
+              <div class="grundkarte" role="radiogroup" aria-label="Grundkarte" id="grundkarte"></div>
+              <div class="filter-karte" id="filter-karte" hidden role="dialog" aria-label="Filter bearbeiten"></div>
+              <div class="nordpfeil" aria-hidden="true"><svg width="14" height="30" viewBox="0 0 14 30"><path d="M7 0L13 18H1Z" fill="#1E1E1E"/><text x="7" y="29" text-anchor="middle" font-size="10" font-weight="700" fill="#1E1E1E">N</text></svg></div>
+              <div class="karte-hinweis" id="karte-hinweis">Mausrad oder Doppelklick zoomt, Ziehen verschiebt</div>
+            </div>
+            <div class="unter-karte" id="unter-karte">Klick auf eine Straße öffnet ihren Steckbrief.</div>
+            <div class="unter-karte klein">Kartendaten © OpenStreetMap-Mitwirkende (ODbL) · Stand <span id="stand"></span> · Zensus 2022 · Telraam-Zählungen (telraam.net) · Modellwerte mit Annahmen</div>
+          </div>
+        </div>
+      </section>
+      <aside class="steckbrief" id="rechts" aria-label="Steckbrief" tabindex="-1"></aside>
+    </div>
+
+  <section class="methode-seite" id="methode-seite" hidden aria-labelledby="methode-titel">
+    <h1 id="methode-titel">So rechnen wir</h1>
+    <p class="methode-lead">Der Schleichweg-Check stellt zwei Fragen an jede Wohnstraße in Oldenburg: <b>Wie viel Verkehr gehört hierher?</b> Und <b>wie verlockend ist es, hier abzukürzen?</b> Gerechnet wird mit offenen Daten; eigene Angaben und Filter werden direkt im Browser neu gerechnet.</p>
+    <div class="methode-raster">
+      <article><h2>1 · Jede Straße hat eine Aufgabe</h2>
+        <p>Die Einteilung kommt aus OpenStreetMap: Bundes-, Landes- und Kreisstraßen (primary bis tertiary) sowie Straßen mit ausgeschildertem Tempo 50 bilden das Hauptnetz. Alle anderen Straßen sind Wohnstraßen oder verkehrsberuhigte Bereiche. Wohnsammelstraßen setzt du im Steckbrief über „Bearbeiten“; die Änderung gilt für den ganzen Straßenzug.</p></article>
+      <article><h2>2 · Wie viel Verkehr gehört hierher?</h2>
+        <p>Einwohner aus dem Zensus 2022 (100-m-Raster), verteilt auf die Hausnummern. Je Einwohner 3,1 Wege am Tag, davon 33 % mit dem Auto, plus 15 % für Besuch und Lieferungen; dazu feste Fahrten je Einrichtung (Kita 80, Schule 150, Laden 40, Supermarkt 400 …).</p>
+        <p>Jede Fahrt nimmt den besten Weg ins Hauptnetz, getrennt nach Himmelsrichtung. Wohnstraßen zählen dabei 1,6-mal so lang wie Sammelstraßen. Alle Häuser, deren Weg über eine Straße führt, bilden ihr <b>Einzugsgebiet</b>. <b>Erwartbar:</b> Fahrten anteilig nach Richtung. <b>Höchstens:</b> alle Fahrten des Einzugsgebiets über diese Straße.</p>
+        <p>Die Stufen folgen den Verkehrsstärken der RASt 06: ruhiger Wohnweg unter 500 Kfz am Tag, Wohnweg bis 1.500, Wohnstraße bis 4.000, Sammelstraße bis 10.000, darüber Hauptverkehrsstraße (Spitzenstunde ≈ 10 % des Tages).</p></article>
+      <article><h2>3 · Lkw über 3,5 t</h2>
+        <p>0,05 Wirtschaftsverkehrs-Fahrten je Einwohner, davon rund 10 % Lkw; Lieferungen an Einrichtungen pauschal (Kita 2, Schule 2, Laden 3, Supermarkt 10, Betrieb 2); dazu eine Müllabfuhr je Werktag. Sie verteilen sich über dasselbe Einzugsgebiet. Telraam zählt alle großen Fahrzeuge, auch Busse und große Transporter, darum ist der Vergleich nur ein Hinweis.</p></article>
+      <article><h2>4 · Wo locken Abkürzungen?</h2>
+        <p>Die Stadt zerfällt in Wohngebiete zwischen Hauptstraßen. In jedem simulieren wir Fahrten, die nur hindurch wollen: zwischen allen Anschlüssen ans Hauptnetz und den Hauptstraßen ringsum, je Richtung bis zu zwei Ziele. Fahrzeiten sind leicht gestreut (zehn Durchläufe, ±20 %); auf den Hauptstraßen rechnen wir mit 30 km/h, wie zur Spitzenstunde. Gezählt werden nur Fahrten, die auch ganz über das Hauptnetz möglich wären.</p>
+        <p>Je mehr Fahrten über eine Straße führen, desto höher die Stufe (intern ab 0,5 / 2 / 5 / 10 von 100 Fahrten). Wir zeigen nur Stufen, weil jede Verbindung gleich zählt: Das Potenzial sagt, wo Abkürzen lockt, nicht wie viele es tun.</p></article>
+      <article><h2>5 · Was wird gemessen?</h2>
+        <p>Wo eine Telraam-Zählstelle hängt, vergleichen wir die gezählten Fahrzeuge an Werktagen mit dem Höchstwert des Einzugsgebiets. Was darüber liegt, kann kein Anliegerverkehr sein: daraus folgt „mindestens X % Durchgangsverkehr“. Telraam zählt bei Tageslicht zuverlässig; nachts erfasste Fahrzeuge rechnen wir dazu.</p></article>
+      <article><h2>6 · Filter</h2>
+        <p>Unter „Karte zeigt → Filter“ setzt du Poller oder Diagonalsperren an jeder Kreuzung in Wohngebieten; bei Diagonalsperren wählst du, welche Straßen verbunden bleiben. An jeder Kreuzung, auch an Hauptstraßen, lässt sich eine Einfahrt in eine Nebenstraße sperren, und jeder Abschnitt einer Wohnstraße kann Einbahnstraße werden. Zu jedem Filter siehst du die Wirkung: Abkürzungs-Potenzial und erwartbarer Verkehr vorher und nachher. Die Filter wirken auf beide Rechnungen: Anlieger suchen sich einen neuen Weg (Umweg, Erreichbarkeit), Durchgangsfahrten weichen aus. Der Steckbrief zeigt dann die Werte mit und ohne Filter. Rad- und Fußverkehr kommen an jedem Filter weiter durch.</p></article>
+      <article><h2>Zusätzlich: das Stadtmodell</h2>
+        <p>Ein Verkehrsmodell für die ganze Stadt (Fahrten zwischen 300-m-Zellen, Ein- und Auspendler nach der Straßenverkehrszählung 2021) schätzt, wie viele Kfz tatsächlich fahren. Es steht im Steckbrief unter „Warum?“. Verglichen mit 30 Zählungen liegen 63 % innerhalb von ±30 %.</p></article>
+      <article><h2>Grenzen</h2>
+        <ul>
+          <li>Die Einteilung aus OpenStreetMap kann von der Sicht der Stadt abweichen. Darum kannst du sie ändern.</li>
+          <li>Das Abkürzungs-Potenzial zeigt, wo Schleichverkehr möglich ist, nicht, wie viel tatsächlich fährt.</li>
+          <li>Am Stadtrand ist das Hauptnetz dünn; dort kann das Potenzial zu hoch ausfallen.</li>
+          <li>Ohne Zählstelle gibt es keine gemessenen Mengen. Filter-Szenarien zeigen die Richtung der Wirkung, keine Prognose.</li>
+          <li>Fahrwiderstände aus OpenStreetMap sind lückenhaft; Ortskenntnis ist hier wichtiger als die Daten.</li>
+          <li>„Anlieger frei“ rechnen wir bewusst nicht ein, weil das Schild Durchfahren nicht zuverlässig verhindert.</li>
+        </ul></article>
+    </div>
+    <h2 class="quellen-titel">Daten</h2>
+    <table class="quellen-tab">
+      <thead><tr><th>Daten</th><th>Quelle</th><th>Stand</th><th>Lizenz</th></tr></thead>
+      <tbody>
+        <tr><td>Straßennetz, Einrichtungen, Gebäude, Gewässer</td><td>OpenStreetMap-Mitwirkende</td><td id="stand-osm"></td><td>ODbL 1.0</td></tr>
+        <tr><td>Einwohner (100-m-Raster)</td><td>Zensus 2022, Statistische Ämter des Bundes und der Länder</td><td>15.05.2022</td><td>dl-de/by-2-0</td></tr>
+        <tr><td>Verkehrsmengen Hauptnetz (Stadtmodell)</td><td>Straßenverkehrszählung 2021, NLStBV</td><td>2021</td><td>dl-de/by-2-0</td></tr>
+        <tr><td>Zählungen in Wohnstraßen</td><td>Telraam (telraam.net), vier Zählstellen in Oldenburg</td><td>bis November 2026</td><td>CC BY-NC 4.0</td></tr>
+        <tr><td>Luftbild</td><td>DOP20, LGLN</td><td>aktuell</td><td>CC BY 4.0</td></tr>
+        <tr><td>Kartenschrift</td><td>Noto Sans (Protomaps)</td><td></td><td>OFL</td></tr>
+      </tbody>
+    </table>
+  </section>
+  </main>
+
+
+</body>
+</html>
